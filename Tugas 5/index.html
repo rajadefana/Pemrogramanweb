@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registration Form</title>
+  <style>
+    body { margin: 20px; background: #f5f5f5; font-family: Arial, Helvetica, sans-serif; }
+    .wrap { display: flex; justify-content: center; }
+    form {
+      width: 300px; padding: 16px 18px 20px;
+      background: #fff; border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, .25);
+    }
+    h2 { color: #4caf50; font-size: 16px; margin: 0 0 10px; }
+    label { display: block; font-size: 11px; font-weight: bold; margin: 12px 0 4px; }
+    input, select {
+      width: 100%; box-sizing: border-box;
+      padding: 7px 8px; font-size: 12px;
+      border: 1px solid #ddd; border-radius: 4px; background: #fff;
+    }
+    input:focus, select:focus { outline: 2px solid #4caf50; outline-offset: 1px; }
+    button {
+      width: 100%; margin-top: 18px; padding: 10px;
+      background: #4caf50; color: #fff; font-weight: bold; font-size: 12px;
+      border: 0; border-radius: 5px; cursor: pointer;
+    }
+    button:hover { background: #43a047; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <form id="registrasi" action="#" method="post">
+      <!-- Ubah teks judul, label, dan pilihan di bawah ini sesuai kebutuhan -->
+      <h2>Registration Form</h2>
+
+      <label for="first">First Name:</label>
+      <input type="text" id="first" name="first_name" required>
+
+      <label for="last">Last Name:</label>
+      <input type="text" id="last" name="last_name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="pass">Password:</label>
+      <input type="password" id="pass" name="password" required>
+
+      <label for="repass">Re-type Password:</label>
+      <input type="password" id="repass" name="repassword" required>
+
+      <label for="contact">Contact:</label>
+      <input type="tel" id="contact" name="contact">
+
+      <label for="gender">Gender:</label>
+      <select id="gender" name="gender">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+        <!-- tambah pilihan: <option value="isi">Teks</option> -->
+      </select>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("registrasi").addEventListener("submit", function (e) {
+      if (document.getElementById("pass").value !== document.getElementById("repass").value) {
+        e.preventDefault();
+        alert("Password dan Re-type Password tidak sama.");
+      }
+    });
+  </script>
+</body>
+</html>
